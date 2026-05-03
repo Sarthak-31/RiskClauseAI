@@ -1,0 +1,78 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Virtual Environment
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+
+# Logs
+*.log
+logs/
+
+# IDE
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
+*.sublime-project
+*.sublime-workspace
+
+# Data (don't commit large datasets)
+data/
+data/raw/
+data/processed/
+cuad/
+*.zip
+
+# Generated files
+reports/*.pdf
+*.pdf
+*.docx
+
+# Docker volumes
+docker/volumes/
+
+# OS
+Thumbs.db
+.Spotlight-V100
+.Trashes
+
+# Sensitive
+.env.local
+secrets/
+*.key
+*.pem

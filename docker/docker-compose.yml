@@ -1,0 +1,83 @@
+services:
+  api:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: contract-agent-api
+    ports:
+      - "8000:8000"
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - USE_AZURE_OPENAI=${USE_AZURE_OPENAI:-false}
+      - AZURE_OPENAI_API_KEY=${AZURE_OPENAI_API_KEY}
+      - AZURE_OPENAI_ENDPOINT=${AZURE_OPENAI_ENDPOINT}
+      - AZURE_OPENAI_DEPLOYMENT=${AZURE_OPENAI_DEPLOYMENT}
+      - AZURE_OPENAI_API_VERSION=${AZURE_OPENAI_API_VERSION:-2024-02-15-preview}
+      - QDRANT_HOST=qdrant
+      - QDRANT_PORT=6333
+      - POSTGRES_HOST=postgres
+      - POSTGRES_PORT=5432
+      - POSTGRES_DB=contract_db
+      - POSTGRES_USER=contract_user
+      - POSTGRES_PASSWORD=contract_pass
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+    depends_on:
+      - qdrant
+      - postgres
+      - redis
+    volumes:
+      - ../reports:/app/reports
+      - ../data:/app/data
+      - ../cuad:/app/cuad
+    networks:
+      - contract-network
+    restart: unless-stopped
+
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: contract-agent-qdrant
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+    volumes:
+      - qdrant_storage:/qdrant/storage
+    networks:
+      - contract-network
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:15-alpine
+    container_name: contract-agent-postgres
+    environment:
+      - POSTGRES_DB=contract_db
+      - POSTGRES_USER=contract_user
+      - POSTGRES_PASSWORD=contract_pass
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - contract-network
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    container_name: contract-agent-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - contract-network
+    restart: unless-stopped
+    command: redis-server --appendonly yes
+
+volumes:
+  qdrant_storage:
+  postgres_data:
+  redis_data:
+
+networks:
+  contract-network:
+    driver: bridge
